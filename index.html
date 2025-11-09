@@ -1,0 +1,242 @@
+
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VardagFix – En enklare vardag – tillsammans</title>
+  <meta name="description" content="VardagFix är en plattform där människor hjälper varandra med vardagstjänster – och delar prylar lokalt. En enklare vardag – tillsammans." />
+  <meta property="og:title" content="VardagFix – En enklare vardag – tillsammans" />
+  <meta property="og:description" content="Möt hjälpen nära dig. Hitta hjälp, erbjud din tid – eller hyr ut dina prylar lokalt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230ea5e9'/%3E%3Cpath d='M18 33l8 8 20-20' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg: #0b1220;         /* mörk marinblå bakgrund */
+      --card: #0f172a;       /* skuggad blå */
+      --fg: #e2e8f0;         /* ljus text */
+      --muted: #94a3b8;      /* sekundär text */
+      --brand: #0ea5e9;      /* cyan/blå accent */
+      --accent: #22c55e;     /* grön accent */
+      --shadow: 0 10px 30px rgba(2,6,23,0.4);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui,-apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: linear-gradient(180deg, #0b1220, #0a1222 40%, #0b1426);
+      color: var(--fg);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding: 24px}
+    header{position:sticky; top:0; backdrop-filter: blur(8px); background: rgba(11,18,32,0.7); border-bottom:1px solid rgba(148,163,184,0.15); z-index:10}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo svg{width:36px; height:36px}
+    .brand{font-weight:800; letter-spacing:0.2px}
+    .tag{color: var(--muted); font-size:14px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:999px; background:var(--brand); color:white; box-shadow: var(--shadow); font-weight:600}
+    .btn.secondary{background: transparent; border:1px solid rgba(148,163,184,0.25); color:var(--fg)}
+    .hero{padding:72px 24px 36px}
+    .hero .grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:28px}
+    .card{background: linear-gradient(180deg, rgba(15,23,42,0.9), rgba(15,23,42,0.7)); border:1px solid rgba(148,163,184,0.15); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden}
+    .pad{padding:28px}
+    h1{font-size: clamp(28px, 4vw, 46px); line-height:1.1; margin:0 0 14px}
+    p.lead{font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); margin:0 0 18px}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 24px}
+    .badge{border:1px solid rgba(148,163,184,0.2); color:#cbd5e1; padding:8px 12px; border-radius:999px; font-size:14px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .illus{display:grid; place-items:center; padding:12px}
+    .illus svg{width:100%; max-width:420px}
+
+    section{padding: 32px 24px}
+    h2{font-size: clamp(22px, 3vw, 30px); margin:0 0 12px}
+    .grid3{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+    .tile{background: linear-gradient(180deg, rgba(15,23,42,0.85), rgba(15,23,42,0.6)); border:1px solid rgba(148,163,184,0.15); border-radius:16px; padding:20px}
+    .tile h3{margin:8px 0 6px; font-size:18px}
+    .tile p{margin:0; color: var(--muted); font-size:15px}
+
+    .split{display:grid; grid-template-columns: 1fr 1fr; gap:20px}
+    .list{display:grid; gap:10px}
+    .list li{list-style:none; display:flex; gap:10px; align-items:flex-start; color:var(--muted)}
+    .list li svg{flex:0 0 20px; margin-top:3px}
+
+    footer{border-top:1px solid rgba(148,163,184,0.15); color:var(--muted)}
+
+    @media (max-width: 900px){
+      .hero .grid, .grid3, .split{grid-template-columns: 1fr}
+      .cta{justify-content:stretch}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo" aria-label="VardagFix startsida">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="var(--brand)"/>
+          <path d="M18 33l8 8 20-20" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand">VardagFix</div>
+          <div class="tag">En enklare vardag – tillsammans</div>
+        </div>
+      </a>
+      <div class="cta">
+        <a class="btn secondary" href="#hur">Så funkar det</a>
+        <a class="btn" href="#kontakt">Kontakta oss</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid card">
+        <div class="pad">
+          <h1>Möt hjälpen nära dig</h1>
+          <p class="lead">Hitta hjälp, erbjud din tid – eller hyr ut dina prylar lokalt. VardagFix gör vardagen enklare genom delning av <strong>tjänster</strong> och <strong>saker</strong>.</p>
+          <div class="badges">
+            <span class="badge">Tryggt & lokalt</span>
+            <span class="badge">Delningsekonomi</span>
+            <span class="badge">För alla vuxna</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#intresse">Anmäl intresse</a>
+            <a class="btn secondary" href="#tjanster">Utforska kategorier</a>
+          </div>
+        </div>
+        <div class="illus">
+          <!-- Enkel illustration i SVG -->
+          <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: människor kopplas ihop">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#22c55e"/>
+                <stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="480" height="320" rx="16" fill="#0f172a"/>
+            <g stroke="url(#g)" stroke-width="3" fill="none" stroke-linecap="round">
+              <circle cx="90" cy="90" r="36"/>
+              <circle cx="390" cy="80" r="36"/>
+              <circle cx="130" cy="230" r="36"/>
+              <circle cx="350" cy="230" r="36"/>
+              <path d="M126 90 C180 90 300 80 354 80"/>
+              <path d="M126 90 C210 150 270 200 334 230"/>
+              <path d="M166 230 C240 230 300 230 314 230"/>
+              <path d="M390 116 C330 150 240 200 166 230"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="hur">
+      <div class="container">
+        <h2>Så funkar det</h2>
+        <div class="split">
+          <div class="tile">
+            <h3>1) Hitta hjälp</h3>
+            <p>Sök lokalt efter hjälp med städning, målning, montering, IT-stöd, trädgård m.m.</p>
+          </div>
+          <div class="tile">
+            <h3>2) Erbjud din tid</h3>
+            <p>Registrera en profil och beskriv vad du kan hjälpa till med – i din takt, på dina villkor.</p>
+          </div>
+          <div class="tile">
+            <h3>3) Dela prylar</h3>
+            <p>Hyr ut verktyg, partytält, trädgårdsredskap eller annat som sällan används.</p>
+          </div>
+          <div class="tile">
+            <h3>4) Tryggt & tydligt</h3>
+            <p>Verifierade profiler, tydliga villkor och enkel bokningsöversikt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tjanster">
+      <div class="container">
+        <h2>Populära kategorier</h2>
+        <div class="grid3">
+          <div class="tile"><h3>Hem & hushåll</h3><p>Städning, fönsterputs, flytthjälp</p></div>
+          <div class="tile"><h3>Montering & fix</h3><p>IKEA-möbler, hyllor, TV-vägg</p></div>
+          <div class="tile"><h3>Trädgård</h3><p>Gräsklippning, beskärning, plantering</p></div>
+          <div class="tile"><h3>IT & teknik</h3><p>Installation, felsökning, bildskärm</p></div>
+          <div class="tile"><h3>Mat & event</h3><p>Hembakat, catering litet event</p></div>
+          <div class="tile"><h3>Uthyrning</h3><p>Verktyg, partytält, släp, symaskin</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container card pad">
+        <h2>Varför VardagFix?</h2>
+        <ul class="list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>För alla</strong> – en öppen plattform där fler kan bidra med sin tid eller dela sina saker.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Lokalt & hållbart</strong> – smart delning minskar onödiga inköp och transporter.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Enkelt & tryggt</strong> – tydliga beskrivningar, verifierade profiler och enkel kontakt.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="intresse">
+      <div class="container card pad">
+        <h2>Vill du vara med när vi öppnar?</h2>
+        <p class="lead">Sidan är under uppbyggnad. Lämna din e‑post så hör vi av oss när VardagFix lanseras.</p>
+        <form onsubmit="event.preventDefault(); this.reset(); alert('Tack! Vi hör av oss.');" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+          <input required type="email" placeholder="din@epost.se" aria-label="E‑post" style="flex:1; min-width:220px; padding:14px 16px; border-radius:999px; border:1px solid rgba(148,163,184,0.35); background:#0b1220; color:var(--fg)" />
+          <button class="btn" type="submit">Skicka</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="split">
+          <div class="card pad">
+            <h2>Kontakt</h2>
+            <p class="lead">Har du frågor eller vill samarbeta? Hör av dig.</p>
+            <p>E‑post: <a href="mailto:hello@vardagfix.se">hello@vardagfix.se</a></p>
+          </div>
+          <div class="card pad">
+            <h2>Om VardagFix</h2>
+            <p class="lead">VardagFix bygger på delningsekonomin – människor hjälper varandra med tjänster och delar prylar lokalt. En enklare vardag – tillsammans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="projekt">
+  <div class="container card pad">
+    <h2>Om projektet</h2>
+    <p class="lead">
+      Den här sidan är skapad som en del av kursen <em>Företagsekonomi 1</em> inom vuxenutbildningen. 
+      Syftet är att presentera idén bakom <strong>VardagFix</strong> – en plattform för vardagstjänster, 
+      frilansuppdrag och delning av prylar i lokala områden. 
+      Projektet visar hur digitala lösningar kan bidra till gemenskap, hållbarhet och nya möjligheter i vardagen.
+    </p>
+  </div>
+</section>
+
+  <footer>
+    <div class="container" style="padding:30px 24px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <span>© <span id="y"></span> VardagFix - Skapat av Kate Mayoowang</span>
+      <span>Bygger gemenskap i vardagen</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
